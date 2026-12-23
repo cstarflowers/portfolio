@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carson Stary · Portfolio</title>
+  <title>Carson Stary Â· Portfolio</title>
   <meta name="description" content="Carson Stary is a Computational Media student at Georgia Tech building games, apps, and web projects.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
@@ -11,52 +11,44 @@
 </head>
 <body data-page="about" data-root="./">
   <header id="site-header"></header>
-  <main class="wrap home">
-    <div class="intro">
-      <div class="avatar">
-        <span aria-hidden="true">CS</span>
-        <img src="assets/portrait.jpg" alt="Portrait of Carson Stary" onerror="this.remove()">
-      </div>
-      <div class="who">
-        <h1>Carson Stary</h1>
-        <p class="meta">Computational Media · Georgia Tech</p>
-      </div>
-    </div>
-    <p class="about">I'm a junior majoring in Computational Media at the Georgia Institute of Technology. I'm originally from Northern Kentucky, and I hold an Associate's Degree in Computer Science from Gateway Community and Technical College. I've been involved with FIRST Robotics and Georgia Tech's WREK Radio. Outside of class and projects, I love playing RPGs, buying Snoopy merch, and listening to vinyl.</p>
-
-    <div class="actions center">
-      <a class="btn primary" href="projects.html">Projects</a>
-      <button class="btn" data-panel="skills" aria-expanded="false">Skills</button>
-      <button class="btn" data-panel="contact" aria-expanded="false">Contact</button>
-      <a class="btn" href="resume.html">Resume</a>
-      <a class="btn" href="https://github.com/cstarflowers">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/carson-stary">LinkedIn</a>
-    </div>
-
-    <section class="panel" id="skills" hidden>
-      <div class="tags center">
+  <main class="wrap wide home">
+    <aside class="side">
+      <h2>Skills</h2>
+      <div class="tags">
         <span>C#</span><span>Unity</span><span>Java</span><span>Python</span><span>Django</span>
         <span>C++</span><span>HTML</span><span>Figma</span><span>Adobe XD</span>
       </div>
+    </aside>
+
+    <section class="center">
+      <div class="intro">
+        <div class="avatar">
+          <span aria-hidden="true">CS</span>
+          <img src="assets/portrait.jpg" alt="Portrait of Carson Stary" onerror="this.remove()">
+        </div>
+        <div class="who">
+          <h1>Carson Stary</h1>
+          <p class="meta">Computational Media · Georgia Tech</p>
+        </div>
+      </div>
+      <p class="about">I'm a junior majoring in Computational Media at the Georgia Institute of Technology. I'm originally from Northern Kentucky, and I hold an Associate's Degree in Computer Science from Gateway Community and Technical College. I've been involved with FIRST Robotics and Georgia Tech's WREK Radio. Outside of class and projects, I love playing RPGs, buying Snoopy merch, and listening to vinyl.</p>
+      <div class="actions center">
+        <a class="btn primary" href="projects.html">Projects</a>
+        <a class="btn" href="resume.html">Resume</a>
+        <a class="btn" href="https://github.com/cstarflowers">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/carson-stary">LinkedIn</a>
+      </div>
     </section>
 
-    <section class="panel" id="contact" hidden>
+    <aside class="side">
+      <h2>Contact</h2>
       <p><small class="meta">Academic inquiries</small><br><a href="mailto:cstary3@gatech.edu">cstary3@gatech.edu</a></p>
       <p><small class="meta">Professional work</small><br><a href="mailto:cstar.career@gmail.com">cstar.career@gmail.com</a></p>
-    </section>
+    </aside>
   </main>
   <footer id="site-footer"></footer>
   <script src="assets/projects.js"></script>
   <script src="assets/site.js"></script>
-  <script>
-    document.querySelectorAll("[data-panel]").forEach(b => b.onclick = () => {
-      const open = document.getElementById(b.dataset.panel).hidden;
-      document.querySelectorAll("[data-panel]").forEach(o => {
-        document.getElementById(o.dataset.panel).hidden = true;
-        o.setAttribute("aria-expanded", "false");
-      });
-      if (open) { document.getElementById(b.dataset.panel).hidden = false; b.setAttribute("aria-expanded", "true"); }
-    });
-  </script>
+
 </body>
 </html>
