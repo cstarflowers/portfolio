@@ -68,18 +68,26 @@
       <p class="meta">${esc(p.year)} · ${esc(p.context)}</p>
       <h1>${esc(p.title)}</h1>
       <span class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>
-      <div class="actions">${p.links.map(l => `<a class="btn${l.primary ? " primary" : ""}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
-      <h2>Overview</h2>
-      ${p.overview.map(t => `<p>${esc(t)}</p>`).join("")}
-      <p class="meta">${p.team.length > 1 ? "Team: " : ""}${p.team.map(esc).join(", ")}</p>
-      ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ""}
-      ${p.images.length ? `<h2>Screenshots</h2>${gallery(p.images)}` : ""}
-      ${(p.galleries || []).map(g => `<h2>${esc(g.title)}</h2>${gallery(g.images, g.phone)}`).join("")}
-      ${p.samples.length ? `<h2>Code samples</h2>${p.samples.map(s => `
-        <details class="sample" data-file="${s.file}" data-lang="${s.lang}">
-          <summary><code>${s.file}</code><span>${esc(s.note)}</span></summary>
-          <div class="code"><button class="copy">Copy</button><pre><code>Loading…</code></pre></div>
-        </details>`).join("")}` : ""}
+      <div class="project-cols">
+        <div>
+          <h2>Overview</h2>
+          ${p.overview.map(t => `<p>${esc(t)}</p>`).join("")}
+          ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ""}
+          ${p.images.length ? `<h2>Screenshots</h2>${gallery(p.images)}` : ""}
+          ${(p.galleries || []).map(g => `<h2>${esc(g.title)}</h2>${gallery(g.images, g.phone)}`).join("")}
+          ${p.samples.length ? `<h2>Code samples</h2>${p.samples.map(s => `
+            <details class="sample" data-file="${s.file}" data-lang="${s.lang}">
+              <summary><code>${s.file}</code><span>${esc(s.note)}</span></summary>
+              <div class="code"><button class="copy">Copy</button><pre><code>Loading…</code></pre></div>
+            </details>`).join("")}` : ""}
+        </div>
+        <aside>
+          <h2 class="label">Links</h2>
+          <div class="actions">${p.links.map(l => `<a class="btn${l.primary ? " primary" : ""}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+          <h2 class="label">${p.team.length > 1 ? "Team" : "Role"}</h2>
+          <p>${p.team.map(esc).join("<br>")}</p>
+        </aside>
+      </div>
       <nav class="pager">
         <a href="${root}projects/${prev.slug}.html"><small>Previous</small>${esc(prev.title)}</a>
         <a href="${root}projects/${next.slug}.html"><small>Next</small>${esc(next.title)}</a>
