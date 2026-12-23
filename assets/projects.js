@@ -149,7 +149,7 @@ window.PROJECTS = [
       { file: "movieViews.py", lang: "python", note: "Movie listing and review views." },
       { file: "viewMovie.html", lang: "xml", note: "Movie detail template." }
     ]
-  }
+  },
   {
     slug: "ai-assistant",
     title: "Disaster Assistant",
