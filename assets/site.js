@@ -14,7 +14,7 @@
   const navItem = (id, href, label) => `<a href="${root}${href}"${page === id ? ' aria-current="page"' : ""}>${label}</a>`;
   $("#site-header").innerHTML = `
     <div class="wrap nav">
-      <a class="brand" href="${root}index.html">${S.name}</a>
+      <a class="brand" href="${root}index.html"></a>
       <nav>
         ${navItem("about", "index.html", "About")}
         ${navItem("projects", "projects.html", "Projects")}
@@ -73,9 +73,9 @@
           <h2>Overview</h2>
           ${p.overview.map(t => `<p>${esc(t)}</p>`).join("")}
           ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ""}
-          ${p.images.length ? `<h2>Screenshots</h2>${gallery(p.images)}` : ""}
+          ${(p.images || []).length ? `<h2>Screenshots</h2>${gallery(p.images)}` : ""}
           ${(p.galleries || []).map(g => `<h2>${esc(g.title)}</h2>${gallery(g.images, g.phone)}`).join("")}
-          ${p.samples.length ? `<h2>Code samples</h2>${p.samples.map(s => `
+          ${(p.samples || []).length ? `<h2>Code samples</h2>${p.samples.map(s => `
             <details class="sample" data-file="${s.file}" data-lang="${s.lang}">
               <summary><code>${s.file}</code><span>${esc(s.note)}</span></summary>
               <div class="code"><button class="copy">Copy</button><pre><code>Loading…</code></pre></div>
@@ -98,9 +98,14 @@
       d.dataset.loaded = "1";
       const code = $("code", $(".code", d));
       try {
-        const r = await fetch(`${root}${slug}/${d.dataset.file}`);
-        if (!r.ok) throw new Error(r.status);
-        code.textContent = await r.text();
+        const key = `${slug}/${d.dataset.file}`;
+        if (window.SAMPLES && key in window.SAMPLES) {
+          code.textContent = window.SAMPLES[key];
+        } else {
+          const r = await fetch(`${root}${key}`);
+          if (!r.ok) throw new Error(r.status);
+          code.textContent = await r.text();
+        }
         code.className = "language-" + d.dataset.lang;
         if (window.hljs) hljs.highlightElement(code);
       } catch (e) {
