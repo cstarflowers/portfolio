@@ -43,7 +43,7 @@
     </a>`;
 
   const featured = $("#featured");
-  if (featured) featured.innerHTML = P.map(card).join("");
+  if (featured) featured.innerHTML = P.filter(p => p.featured !== false).map(card).join("");
 
   const grid = $("#grid");
   if (grid) {

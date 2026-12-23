@@ -125,6 +125,7 @@ window.PROJECTS = [
   },
   {
     slug: "moviestore",
+    featured: false,
     title: "Movie Store",
     year: "2026",
     category: "web",
@@ -147,6 +148,28 @@ window.PROJECTS = [
       { file: "cartModels.py", lang: "python", note: "Cart data model." },
       { file: "movieViews.py", lang: "python", note: "Movie listing and review views." },
       { file: "viewMovie.html", lang: "xml", note: "Movie detail template." }
+    ]
+  }
+  {
+    slug: "ai-assistant",
+    title: "Disaster Assistant",
+    year: "Georgia Tech",
+    category: "web",
+    context: "Project 3 (CS 2340) · Computational Media @ Georgia Tech",
+    summary: "A chatbot and disaster relief interface with timely alerts and evacuation guidance.",
+    tags: ["Python", "Groq", "DeepSeek", "Generative AI"],
+    team: ["Carson Stary", "Jude Rifai", "Elio Mazzotta", "Weihan Chen"],
+    overview: [
+      "Disaster Assistant is an online chatbot and disaster relief interface enhanced with Groq and DeepSeek. It was created for CS 2340: Objects and Design at Georgia Tech to help users in national disaster zones receive timely alerts and reliable evacuation information, so their families can be quickly escorted to safety.",
+      "It was also our first project developed with generative AI in our workflow, which let us rapidly prototype the site and make major layout and functionality changes quickly while upholding our creative integrity."
+    ],
+    links: [
+      { label: "Live demo", url: "https://jonathan3.pythonanywhere.com/", primary: true }
+    ],
+    images: ["b635715e-4104-4645-a2df-e6b57396e385", "2dc4941f-1b28-471b-bd3a-34556c62a8a6", "11acd2fb-d416-4866-93ac-0f1c6bb14d07", "472551cf-792f-416f-9686-3b5fa616da4a", "0690c1d2-9461-4079-82dc-26808e240b2e"].map(i => IMG + i),
+    samples: [
+      { file: "nws.py", lang: "python", note: "National Weather Service alert integration." },
+      { file: "rag.py", lang: "python", note: "Retrieval-augmented generation for the chatbot." }
     ]
   }
 ];
