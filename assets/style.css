@@ -61,7 +61,8 @@ h3 { margin: 0 0 6px; font-size: 19px; }
 .actions.center { flex-wrap: nowrap; }
 .label { margin: 0 0 14px; font-size: 13px; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .featured-block { margin-top: 56px; }
-.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); text-align: center; }
+.bottom .tags { justify-content: center; }
 .bottom p { margin: 0 0 14px; line-height: 1.5; font-size: 15px; }
 .bottom .tags { margin-top: 0; }
 .project-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; }
