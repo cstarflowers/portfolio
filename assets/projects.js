@@ -41,7 +41,6 @@ window.PROJECTS = [
     ],
     links: [
       { label: "View Source (GitHub)", url: "http://github.com/cstarflowers/Corrupted-DEV", primary: true },
-      { label: "View Gameplay (YouTube)", url: "https://youtu.be/n6KVC-JfGtk" },
       { label: "View Presentation (Docs)", url: "https://docs.google.com/presentation/d/1QGqrQdkvJdpjlQvG9orAdq6-KItm7ycNkPx4FX1K2zU/edit?usp=sharing" },
       { label: "View Poster (Docs)", url: "https://docs.google.com/presentation/d/1Y7eEHKG4X91rxx98AvcsZjDnnxQWD4zKoysa4p3xm2g/edit?usp=sharing" }
     ],
