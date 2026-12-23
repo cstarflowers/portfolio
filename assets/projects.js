@@ -125,7 +125,7 @@ window.PROJECTS = [
   },
   {
     slug: "moviestore",
-    featured: false,
+    hidden: true,
     title: "Movie Store",
     year: "2026",
     category: "web",

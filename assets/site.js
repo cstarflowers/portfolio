@@ -1,6 +1,6 @@
 (function () {
   const root = document.body.dataset.root || "./";
-  const P = window.PROJECTS, S = window.SITE;
+  const P = window.PROJECTS.filter(p => !p.hidden), S = window.SITE;
   const yr = p => parseInt(p.year, 10) || 0;
   P.sort((a, b) => yr(b) - yr(a));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
